@@ -17,11 +17,6 @@ Software Developer specializing in backend systems, competitive programming, and
 
 Self-taught and highly motivated graduate from KUET with a strong passion for software development. Developed solid programming fundamentals and a consistent track record of solving complex problems independently. Proven ability to continuously learn new technologies, adapt quickly, and tackle complex challenges.
 
-<p>
-  <strong>Codeforces Max Rating:</strong>
-  <a href="https://codeforces.com/profile/RHJihan" data-codeforces-handle="RHJihan">see profile</a>
-</p>
-
 ---
 
 ## Experience

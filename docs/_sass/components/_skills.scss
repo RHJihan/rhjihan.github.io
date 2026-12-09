@@ -28,6 +28,11 @@
     margin-bottom: var(--space-2);
     font-weight: var(--weight-bold);
   }
+
+  &__note {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
 }
 
 [data-theme="dark"] .skill-card {

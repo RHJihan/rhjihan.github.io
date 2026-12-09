@@ -4,6 +4,7 @@
 
 - name: Core CS Skills
   skills: ["Data Structures", "Algorithms", "Graph Theory", "Dynamic Programming", "Number Theory", "Problem Solving"]
+  codeforces_handle: RHJihan   # shows the live max rating under the badges
 
 - name: Frameworks
   skills: ["Spring", "Spring Boot", "Hibernate"]

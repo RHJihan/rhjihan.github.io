@@ -1,6 +1,7 @@
 {%- comment %}
   Usage: {% include about/skills.html source=site.data.skills %}
-  Each category has a name and either `skills` or named groups (`proficient`, `worked_with`).
+  Each category has a name and either `skills` or named groups (`proficient`, `worked_with`),
+  plus an optional `codeforces_handle`.
 {% endcomment -%}
 <div class="skill-grid">
   {%- for category in include.source %}
@@ -22,6 +23,13 @@
     <ul class="tag-list">
       {%- for skill in category.skills %}<li class="badge">{{ skill }}</li>{% endfor -%}
     </ul>
+    {%- endif %}
+    {%- if category.codeforces_handle %}
+    {%- comment %} assets/js/codeforces.js swaps the link text for the live rating. {% endcomment %}
+    <p class="skill-card__note">
+      Codeforces max rating:
+      <a href="https://codeforces.com/profile/{{ category.codeforces_handle }}" data-codeforces-handle="{{ category.codeforces_handle }}">see profile</a>
+    </p>
     {%- endif %}
   </section>
   {%- endfor %}
