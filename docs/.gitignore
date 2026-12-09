@@ -6,6 +6,6 @@ _site/
 
 # Bundler
 .bundle/
-vendor/
+/vendor/
 
 *.log
