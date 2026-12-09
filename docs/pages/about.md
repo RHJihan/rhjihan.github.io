@@ -6,7 +6,7 @@ width: wide
 description: >-
   About Md. Rifat Hasan Jihan: software developer focused on backend systems, competitive programming
   and open source. Experience, skills and education.
-scripts: [codeforces]
+scripts: [codeforces, preview]
 ---
 
 # About Me
@@ -38,5 +38,5 @@ Self-taught and highly motivated graduate from KUET with a strong passion for so
 ---
 
 <p class="text-center">
-  {% include components/button.html link="https://drive.google.com/file/d/1K777gzDwuqJJWsxw2CgE5rvvYaQ57QeR/view" text="View Résumé" %}
+  {% include components/button.html link="https://drive.google.com/file/d/1K777gzDwuqJJWsxw2CgE5rvvYaQ57QeR/view" preview="https://drive.google.com/file/d/1K777gzDwuqJJWsxw2CgE5rvvYaQ57QeR/preview" text="View Résumé" %}
 </p>
