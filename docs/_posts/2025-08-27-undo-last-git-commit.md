@@ -1,8 +1,6 @@
 ---
 title: How can I undo the last commit?
 tags: [Version Control, Git]
-style: border
-color: primary
 comments: true
 description: Learn how to safely undo your last Git commit. This guide explains when to amend, reset while keeping changes, or completely discard a commit.
 ---
@@ -14,7 +12,7 @@ Such scenarios often lead to the question: *How can this commit be corrected or 
 Fortunately, Git provides several mechanisms to address these situations in a controlled and reliable manner. This article outlines the primary options available for undoing the most recent commit, ranging from simple adjustments to complete removal.
 
 
-![](https://www.git-tower.com/learn/media/pages/git/faq/undo-last-commit/15afbcad2b-1751996088/02-reset-concept.png)
+![Diagram illustrating how git reset moves the branch back to an earlier commit](https://www.git-tower.com/learn/media/pages/git/faq/undo-last-commit/15afbcad2b-1751996088/02-reset-concept.png)
 
 ---
 

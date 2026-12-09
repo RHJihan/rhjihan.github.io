@@ -30,8 +30,8 @@ This project provides a solution to keep your KeePassXC `.kdbx` password databas
 
 ## Download Scripts
 Save the following two scripts to your local machine:
-* [`rclone-sync.sh`](./rclone-sync.sh)
-* [`sync-status-display.sh`](./sync-status-display.sh)
+* [`rclone-sync.sh`](https://github.com/RHJihan/gnome-rclone-executor-sync/blob/main/rclone-sync.sh)
+* [`sync-status-display.sh`](https://github.com/RHJihan/gnome-rclone-executor-sync/blob/main/sync-status-display.sh)
 
 ### Adjust the following variables inside the scripts to fit your environment:
 

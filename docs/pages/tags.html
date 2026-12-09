@@ -2,6 +2,22 @@
 layout: page
 title: Tags
 permalink: /blog/tags
+description: Blog posts by Md. Rifat Hasan Jihan, grouped by tag.
 ---
 
-{% include blog/tags.html %}
+<h1>Tags</h1>
+
+{%- assign tags = site.tags | sort %}
+{%- for tag in tags %}
+<section class="tag-section">
+  <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+  <ul>
+    {%- for post in tag[1] %}
+    <li>
+      <a href="{{ post.external_url | default: post.url | relative_url }}">{{ post.title }}</a>
+      <small class="text-muted">– <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_long_string }}</time></small>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

@@ -1,6 +1,14 @@
 ---
-layout: null
+layout: default
+title: Page not found
 permalink: /404.html
+noindex: true
+sitemap: false
 ---
 
-{% include 404.html %}
+<div class="not-found">
+  {%- comment %} Illustration adapted from https://codepen.io/gxash/pen/rrJYwm {% endcomment %}
+  {% include components/not-found-art.svg %}
+  <h1>Page not Found!</h1>
+  <p>{% include components/button.html link="/" text="Go Back Home" %}</p>
+</div>

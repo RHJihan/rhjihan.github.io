@@ -1,0 +1,20 @@
+{%- comment %} Usage: {% include projects/project-card.html project=project %} {% endcomment -%}
+{%- assign project = include.project -%}
+<li class="card card--project">
+  {%- if project.image %}
+  <img class="card__image" src="{{ project.image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+  {%- endif %}
+  <div class="card__body">
+    <h2 class="card__title">
+      <a class="card__link" href="{{ project.external_url | default: project.url | relative_url }}">{{ project.name }}</a>
+    </h2>
+    <p>{{ project.description }}</p>
+    {%- if project.tools.size > 0 %}
+    <ul class="tag-list" aria-label="Built with">
+      {%- for tool in project.tools %}
+      <li class="badge badge--outline">{{ tool }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

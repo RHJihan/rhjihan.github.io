@@ -1,0 +1,44 @@
+# Builds the site the same way GitHub Pages does and checks the output.
+# Deployment itself is done by GitHub Pages ("Deploy from a branch": main, /docs);
+# this workflow only verifies that a push will not publish a broken site.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3" # GitHub Pages runs Ruby 3.3
+          bundler-cache: true
+          working-directory: docs
+
+      - name: Build
+        run: bundle exec jekyll build --strict_front_matter
+
+      - name: Check HTML, internal links and images
+        run: >
+          bundle exec htmlproofer _site
+          --disable-external
+          --checks Links,Images,Scripts,Favicon,OpenGraph
+          --ignore-urls "/^https:\/\/rhjihan\.github\.io/"

@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-
-<div class="col-lg-10 mx-auto mt-5 markdown-body">
+{%- comment %} Generic content page. `width: wide` in front matter widens the column. {% endcomment %}
+<div class="page{% if page.width == 'wide' %} page--wide{% endif %} prose">
   {{ content }}
 </div>

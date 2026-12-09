@@ -1,12 +1,11 @@
-# Local Site Directories
+# Jekyll build output and caches
 _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
 
-# Ruby Gems
-.bundle
-Gemfile.lock
+# Bundler
+.bundle/
+vendor/
 
-# Log Files
 *.log

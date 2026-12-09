@@ -1,0 +1,11 @@
+{%- comment -%}
+  Outputs include.html with loading="lazy" on every <img> except the first,
+  which may be the page's largest contentful paint and must load eagerly.
+{%- endcomment -%}
+{%- assign parts = include.html | split: '<img ' -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}{{ part }}
+  {%- elsif forloop.index == 2 -%}<img decoding="async" {{ part }}
+  {%- else -%}<img loading="lazy" decoding="async" {{ part }}
+  {%- endif -%}
+{%- endfor -%}

@@ -2,68 +2,46 @@
 layout: page
 title: About
 permalink: /about/
-weight: 1
+width: wide
+description: >-
+  About Md. Rifat Hasan Jihan: software developer focused on backend systems, competitive programming
+  and open source. Experience, skills and education.
+scripts: [codeforces]
 ---
 
-# **About Me**
+# About Me
 
-<h5>{{ site.author.name }}</h5>
-<p>Software Developer specializing in backend systems, competitive programming, and open-source contributions.</p>
+<p class="lead">{{ site.author.name }}</p>
 
-<p style="line-height: 1.8;">
+Software Developer specializing in backend systems, competitive programming, and open-source contributions.
+
 Self-taught and highly motivated graduate from KUET with a strong passion for software development. Developed solid programming fundamentals and a consistent track record of solving complex problems independently. Proven ability to continuously learn new technologies, adapt quickly, and tackle complex challenges.
-</p>
+
 <p>
   <strong>Codeforces Max Rating:</strong>
-  <span id="cf-rating">Loading...</span>
+  <a href="https://codeforces.com/profile/RHJihan" data-codeforces-handle="RHJihan">see profile</a>
 </p>
 
-___
+---
 
-<h2 class="mb-3">Experience</h2>
-<div class="row">
-{% include about/experience.html %}
-</div>
+## Experience
 
-___
+{% include about/timeline.html items=site.data.experience %}
 
+---
 
-<div class="row">
-{% include about/skills.html title="Skills" source=site.data.other-skills %}
-</div>
+## Skills
 
-___
+{% include about/skills.html source=site.data.skills %}
 
-<h2 class="mb-3">Education</h2>
-<div class="row">
-{% include about/timeline.html %}
-</div>
+---
 
-___
+## Education
 
+{% include about/timeline.html items=site.data.education %}
+
+---
 
 <p class="text-center">
-{% include elements/button.html link="https://drive.google.com/file/d/1K777gzDwuqJJWsxw2CgE5rvvYaQ57QeR/view" text="View Résumé" %}
+  {% include components/button.html link="https://drive.google.com/file/d/1K777gzDwuqJJWsxw2CgE5rvvYaQ57QeR/view" text="View Résumé" %}
 </p>
-
-<script>
-  const handle = "RHJihan"; // replace with your Codeforces handle
-  const url = `https://codeforces.com/api/user.info?handles=${handle}`;
-
-  fetch(url)
-    .then(response => response.json())
-    .then(data => {
-      if (data.status === "OK") {
-        const maxRating = data.result[0].maxRating;
-        document.getElementById("cf-rating").textContent = maxRating;
-      } else {
-        document.getElementById("cf-rating").textContent = "Error fetching";
-      }
-    })
-    .catch(err => {
-      document.getElementById("cf-rating").textContent = "Failed to load";
-      console.error(err);
-    });
-</script>
-
-{% include footer.html %}

@@ -1,0 +1,35 @@
+.skill-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  box-shadow: 0 0.125rem 0.375rem var(--color-shadow);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  &__title {
+    margin-top: 0;
+    margin-bottom: var(--space-3);
+    font-size: 1.25rem;
+  }
+
+  &__group {
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-bold);
+  }
+}
+
+[data-theme="dark"] .skill-card {
+  background-color: var(--color-surface);
+}

@@ -1,0 +1,57 @@
+// Vertical timeline (experience, education): accent rail with a ring marker
+// per entry.
+.timeline {
+  position: relative;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) 0;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background-color: var(--color-surface);
+  list-style: none;
+
+  &__item {
+    position: relative;
+    margin: 0 var(--timeline-inset);
+    padding-block: var(--space-4);
+    border-bottom: 1px dashed var(--color-border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    // Ring marker centred on the rail
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.75rem;
+      left: calc(var(--timeline-inset) * -1 - 12px);
+      width: 20px;
+      height: 20px;
+      border: 4px solid var(--color-primary);
+      border-radius: 50%;
+      background-color: var(--color-bg);
+    }
+  }
+
+  &__title {
+    margin-top: 0;
+    margin-bottom: var(--space-1);
+    font-size: 1.25rem;
+  }
+
+  &__subtitle {
+    margin-bottom: var(--space-1);
+  }
+
+  &__date {
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    list-style: disc;
+  }
+}

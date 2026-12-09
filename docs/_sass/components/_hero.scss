@@ -1,0 +1,43 @@
+// Home page: round portrait, tagline and call to action.
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 22rem;
+  margin-inline: auto;
+  padding-block: var(--space-3);
+  text-align: center;
+
+  &__portrait {
+    width: 100%;
+    max-width: 21rem;
+    aspect-ratio: 1;
+    margin-bottom: var(--space-3);
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--color-surface);
+  }
+
+  &__tagline {
+    color: var(--color-text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__portrait {
+    animation: hero-zoom 0.6s ease both;
+  }
+
+  .hero__tagline,
+  .hero__actions {
+    animation: hero-rise 0.6s ease 0.15s both;
+  }
+
+  @keyframes hero-zoom {
+    from { opacity: 0; transform: scale(0.85); }
+  }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(1rem); }
+  }
+}

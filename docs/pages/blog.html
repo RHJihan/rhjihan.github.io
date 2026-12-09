@@ -1,9 +1,29 @@
 ---
 layout: default
 title: Blog
-weight: 2
 permalink: /blog/
+description: Articles and guides on software development, Linux, Git, Go and open-source tools by Md. Rifat Hasan Jihan.
+scripts: [post-search]
 ---
 
-{% include blog/search.html %}
-{% include blog/index.html %}
+<h1 class="visually-hidden">Blog</h1>
+
+<div class="search">
+  {%- comment %} The search box filters the cards below in place; site JS reveals it. {% endcomment %}
+  <form class="search__form" role="search" data-post-search hidden>
+    <label class="visually-hidden" for="post-search">Search posts</label>
+    <span class="search__icon">{% include icon.html name="magnifying-glass" %}</span>
+    <input class="search__input" id="post-search" type="search" placeholder="Search posts…" autocomplete="off">
+  </form>
+  <a class="button search__tags" href="{{ '/blog/tags' | relative_url }}">
+    {% include icon.html name="tags" %}
+    <span>Tags</span>
+  </a>
+</div>
+<p class="search__status" role="status" data-search-status></p>
+
+<ul class="card-grid card-grid--posts">
+  {%- for post in site.posts %}
+  {% include blog/post-card.html post=post %}
+  {%- endfor %}
+</ul>

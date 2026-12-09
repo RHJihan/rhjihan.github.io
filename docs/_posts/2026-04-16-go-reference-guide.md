@@ -1,13 +1,11 @@
 ---
 title: Go Language — Beginner's Reference Guide
 tags: [Go]
-style: border
-color: primary
 comments: true
 description: A structured reference for learning Go fundamentals, with clear explanations and practical examples.
 ---
 
-Source: [<i class='fab fa-github'></i>/RHJihan/go-learning](https://github.com/RHJihan/go-learning)
+Source: [{% include icon.html name="github" %} RHJihan/go-learning](https://github.com/RHJihan/go-learning)
 
 A structured reference for learning Go fundamentals, with clear explanations and practical examples.
 

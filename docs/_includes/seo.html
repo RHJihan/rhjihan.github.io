@@ -1,0 +1,122 @@
+{%- comment -%}
+  Title, description, canonical, indexing, Open Graph, Twitter and JSON-LD.
+  Hand-rolled instead of jekyll-seo-tag because canonical URLs must always
+  point at site.canonical_url, even on mirror builds with a different site.url.
+{%- endcomment -%}
+{%- assign brand = site.title | append: ' | ' | append: site.tagline -%}
+{%- assign page_title = page.title -%}
+{%- if page.collection == 'projects' -%}{%- assign page_title = page.name -%}{%- endif -%}
+{%- if page_title and page.url != '/' -%}
+  {%- assign full_title = page_title | append: ' - ' | append: brand -%}
+{%- else -%}
+  {%- assign full_title = brand -%}
+{%- endif -%}
+{%- assign description = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 300 -%}
+{%- assign canonical = page.url | replace: 'index.html', '' | prepend: site.canonical_url -%}
+{%- assign image = page.og_image | default: site.site_image | prepend: site.canonical_url -%}
+{%- assign is_post = false -%}
+{%- if page.collection == 'posts' -%}{%- assign is_post = true -%}{%- endif -%}
+
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ site.author.name | escape }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {%- if page.noindex or site.url != site.canonical_url %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
+  {%- if site.google_site_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {%- endif %}
+
+  <meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ image }}">
+  {%- unless page.og_image %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {%- endunless %}
+  {%- if is_post %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {%- for tag in page.tags %}
+  <meta property="article:tag" content="{{ tag | escape }}">
+  {%- endfor %}
+  {%- endif %}
+
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if site.twitter_username %}
+  <meta name="twitter:creator" content="@{{ site.twitter_username }}">
+  {%- endif %}
+  <meta name="twitter:title" content="{{ full_title | escape }}">
+  <meta name="twitter:description" content="{{ description | escape }}">
+  <meta name="twitter:image" content="{{ image }}">
+
+  {%- assign home_url = site.canonical_url | append: '/' -%}
+  {%- if page.url == '/' %}
+  {%- capture same_as -%}
+    {%- for account in site.social -%}
+      {%- assign key = account[0] -%}
+      {%- assign service = site.data.social[key] -%}
+      {%- if service and key != 'email' -%}
+        {{ service.url | append: account[1] | jsonify }},
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ home_url }}#website",
+        "url": "{{ home_url }}",
+        "name": {{ site.title | jsonify }},
+        "description": {{ description | jsonify }},
+        "inLanguage": "{{ site.lang }}"
+      },
+      {
+        "@type": "Person",
+        "@id": "{{ home_url }}#person",
+        "name": {{ site.author.name | jsonify }},
+        "url": "{{ home_url }}",
+        "image": "{{ site.author.image | prepend: site.canonical_url }}",
+        "jobTitle": {{ site.tagline | jsonify }},
+        "sameAs": [{{ same_as | strip | split: "," | join: ", " }}]
+      }
+    ]
+  }
+  </script>
+  {%- endif %}
+  {%- if is_post %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ description | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+    "mainEntityOfPage": "{{ canonical }}",
+    "image": "{{ image }}",
+    "keywords": {{ page.tags | join: ', ' | jsonify }},
+    "author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": "{{ home_url }}" }
+  }
+  </script>
+  {%- endif %}
+  {%- if is_post or page.collection == 'projects' %}
+  {%- if is_post %}{% assign section = 'Blog' %}{% assign section_url = '/blog/' %}{% else %}{% assign section = 'Projects' %}{% assign section_url = '/projects/' %}{% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ home_url }}" },
+      { "@type": "ListItem", "position": 2, "name": "{{ section }}", "item": "{{ section_url | prepend: site.canonical_url }}" },
+      { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": "{{ canonical }}" }
+    ]
+  }
+  </script>
+  {%- endif %}

@@ -1,8 +1,6 @@
 ---
 title: An Android Keyboard That Doesn’t Spy - HeliBoard
 tags: [FOSS, Android, Keyboard]
-style: border
-color: primary
 comments: true
 description: Discover HeliBoard, a fully offline, open-source Android keyboard that puts privacy and customization first. Built on AOSP and OpenBoard, it offers multilingual typing, theme control, and total data privacy — no internet permission required.
 ---
@@ -72,7 +70,7 @@ This means:
 Because it’s based on [**AOSP Keyboard**](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/) (Apache 2.0) and [**OpenBoard**](https://github.com/openboard-team/openboard), it inherits the solid foundation of Android’s original input system — refined and extended by the community.
 
 <div style="max-width: 300px; margin: auto;">
-{% capture carousel_images %}
+{% capture screenshots %}
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png
@@ -83,12 +81,12 @@ https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/m
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/9.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/10.png
-https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png
+https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/11.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/12.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/13.png
 https://raw.githubusercontent.com/Helium314/HeliBoard/refs/heads/main/fastlane/metadata/android/en-US/images/phoneScreenshots/14.png
 {% endcapture %}
-{% include elements/carousel.html %}
+{% include components/gallery.html images=screenshots label="HeliBoard screenshot" %}
 </div>
 ---
 

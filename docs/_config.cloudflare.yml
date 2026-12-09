@@ -1,120 +1,73 @@
-### Site Settings ###
+# Site configuration for the Cloudflare Pages mirror (https://rhjihan.pages.dev).
+# Changes here need a server restart when running `jekyll serve`.
+# Full copy of _config.yml; only `url`, `social` and `buymeacoffee.enabled` differ.
+
+### Site ###
 title               : Md. Rifat Hasan Jihan
+tagline             : Software Developer
 description         : >-
                       Software developer specializing in Java and Spring Boot, creating scalable solutions
+lang                : en
 url                 : "https://rhjihan.pages.dev"
-baseurl             : ""  # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
-repository          : RHJihan/rhjihan.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-remote_theme        : RHJihan/rhjihan.github.io
-open_new_tab        : false                         # Opens external URLs in new tab (works for posts, projects and navbar only)
-site_image          : "/contents/thumbnail.jpg"
+baseurl             : ""
+# The one address search engines should index. Builds whose `url` differs
+# (e.g. the Cloudflare mirror) are marked noindex and point their canonical here.
+canonical_url       : "https://rhjihan.github.io"
+site_image          : "/contents/thumbnail.jpg"     # Social sharing image (1200x630)
+twitter_username    : RH_Jihan
+google_site_verification: arCebOGC_g0hyH36THNG_ky9qLuu39pgAs89Q59d-Mw
 
-
-### Plugins ###
-plugins:
-  - jemoji
-  - jekyll-sitemap
-
-### Navbar Settings ###
-nav_exclude:                                            # The following paths are excluded from navbar
-  - pages/tags.html
-  - pages/404.html
-  - pages/index.md
-  - documentation/**                           # For Documentation Only
-  - contents/**   
-
-
-### Author Info ###
+### Author ###
 author:
   name              : Md. Rifat Hasan Jihan
+  email             : rhjihan@outlook.com
   image             : "/contents/profile.jpg"
   image_dark        : "/contents/profile-dark.jpg"
-# behance           : your_username
-# dribbble          : your_username
+
+# Accounts shown in the footer, in this order. Supported keys: _data/social.yml
+social:
   email             : rhjihan@outlook.com
   facebook          : mrh.jihan
   github            : RHJihan
-# gitlab            : your_username
-# instagram         : your_username
-# kaggle            : your_username
   linkedin          : rhjihan
-# medium            : your_username
-# soundcloud        : your_username
-# spotify           : your_username
-# stackoverflow     : your_user_id
-# tumblr            : your_username.tumblr.com
-# twitch            : your_username
-# twitter           : your_username
-# vimeo             : your_username
-# youtube           : your_channel_name
-# keybase           : your_username
 
+### Integrations (all optional) ###
+google_analytics    : G-QKXJX2VVQ0                  # Loaded in production builds only
+# disqus_shortname  : your-shortname                # Enables comments on posts with `comments: true`
+buymeacoffee:
+  enabled           : false
+  username          : rhjihan
+  color             : "#007bff"
+  message           : "Thank you for visiting."
+  description       : "Support me on Buy me a coffee!"
 
-### Posts ###
+### Build ###
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
 permalink: /blog/:title
 
-
-### Collections ###
 collections:
   projects:
     output: true
     permalink: /projects/:name
-  elements:                                             # For Documentation Only
-    output: true                                        # For Documentation Only
 
-
-### Disqus ###
-# disqus:
-#  shortname: your-short-name-disqus                     # Your website Shortname on disqus
-
-
-### Analytics ###
-analytics:
-  enabled: true                                        # Set true to enable analytics
-  google:
-    tracking_id: G-QKXJX2VVQ0
-
-
-### Buy me a coffee ###
-# See https://www.buymeacoffee.com/
-buymeacoffee:
-  enabled: false
-  username: your_username
-  color: "#007bff"
-  message: "Thank you for visiting."                    # Message to be displayed aside from the button for a few seconds.
-  description: "Support me on Buy me a coffee!"
-
-
-### Defaults for collections ###
 defaults:
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "project"
-  - scope:                                              # For Documentation Only
-      path: ""                                          # For Documentation Only
-      type: "elements"                                  # For Documentation Only
-    values:                                             # For Documentation Only
-      layout: "element"                                 # For Documentation Only
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      comments: false                                   # Set to true to enable disqus comments
-  - scope:
-      path: "documentation/**"
-    values:
-      sitemap: false
-  - scope:
-      path: "_elements/**"
-    values:
-      sitemap: false
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "projects" }
+    values: { layout: "project" }
 
+sass:
+  style: compressed
 
-### Exclude from processing ###
+feed:
+  path: /feed.xml
+
 exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
   - README.md
-  - CONTRIBUTING.md
-  - LICENSE
   - "*.log"

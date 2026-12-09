@@ -1,9 +1,4 @@
-# Ruby Gems
-*.gem
-
-# Design Files
-*.psd
-*.ai
-
-# IntelliJ
-.idea
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

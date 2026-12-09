@@ -1,0 +1,44 @@
+.post-meta {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.tag-section {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: var(--space-3);
+}
+
+// Older / newer links at the end of a post
+.post-nav {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__link {
+    display: block;
+    color: var(--color-text);
+
+    &--next {
+      grid-column: -2;
+      text-align: right;
+    }
+  }
+
+  &__label {
+    display: block;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+  }
+}
+
+.comments {
+  margin-top: var(--space-6);
+}

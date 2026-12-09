@@ -1,0 +1,114 @@
+// Design tokens. Everything themeable is a CSS custom property so the dark
+// theme is just a second set of values; components never hard-code colours.
+//
+// Theme resolution:
+//   - <html data-theme="light|dark"> is set by the inline script in <head>.
+//   - Without JavaScript the system preference applies via the media query.
+
+// Breakpoints (Sass variables: custom properties cannot be used in media queries).
+$bp-sm: 36em;  // 576px
+$bp-md: 48em;  // 768px
+$bp-lg: 62em;  // 992px
+
+:root {
+  // Typography
+  --font-sans: "Poppins", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --leading: 1.6;
+  --leading-tight: 1.25;
+  // Fluid heading sizes: grow with the viewport but stay rem-based so browser
+  // zoom and user font-size settings are respected. (Kept in custom
+  // properties because the Sass compiler GitHub Pages uses cannot parse
+  // mixed-unit maths inside clamp().)
+  --text-h1: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-h2: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+  --text-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-card-title: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+
+  // Spacing scale
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+
+  // Shape and layout
+  --radius-sm: 0.25rem;
+  --radius-lg: 0.9375rem;
+  --container: 71.25rem;   // outer page width
+  --measure: 46rem;        // readable text column
+  --measure-wide: 56rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --header-space: clamp(1rem, 5vw, 3.5rem);
+  --timeline-inset: clamp(1rem, 4vw, 2.5rem);
+  --transition: 200ms ease;
+
+  // Colours: light theme
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-surface-strong: #e9ecef;
+  --color-text: #212529;
+  --color-text-muted: #565e64;
+  --color-border: #dee2e6;
+  --color-primary: #0062cc;
+  --color-on-primary: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.16);
+  --color-table-stripe: rgba(0, 0, 0, 0.04);
+
+  // Syntax highlighting
+  --syntax-bg: #f8f9fa;
+  --syntax-text: #212529;
+  --syntax-comment: #6a737d;
+  --syntax-keyword: #0000aa;
+  --syntax-string: #a04b00;
+  --syntax-number: #007a7a;
+  --syntax-name: #1e7b1e;
+  --syntax-tag: #00707a;
+  --syntax-error: #aa0000;
+
+  // Elements that exist once per theme (portraits, toggle icons)
+  --display-only-light: block;
+  --display-only-dark: none;
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+  --color-bg: #17191a;
+  --color-surface: #242526;
+  --color-surface-strong: #3c4346;
+  --color-text: #e8e9ea;
+  --color-text-muted: #aeb5bd;
+  --color-border: #3c4346;
+  --color-primary: #6cb2ff;
+  --color-on-primary: #17191a;
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --color-table-stripe: rgba(255, 255, 255, 0.05);
+
+  --syntax-bg: #202020;
+  --syntax-text: #d0d0d0;
+  --syntax-comment: #999999;
+  --syntax-keyword: #6ab825;
+  --syntax-string: #ed9d13;
+  --syntax-number: #5aa0e0;
+  --syntax-name: #5aa0e0;
+  --syntax-tag: #6ab825;
+  --syntax-error: #f07070;
+
+  --display-only-light: none;
+  --display-only-dark: block;
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-theme;
+  }
+}

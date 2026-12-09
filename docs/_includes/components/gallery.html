@@ -1,0 +1,15 @@
+{%- comment %}
+  Horizontally scrolling image gallery (CSS scroll-snap, no JavaScript).
+  Usage:
+    {% capture shots %}
+    https://example.com/1.png
+    https://example.com/2.png
+    {% endcapture %}
+    {% include components/gallery.html images=shots label="App screenshots" %}
+{% endcomment -%}
+{%- assign images = include.images | strip | newline_to_br | split: '<br />' -%}
+<div class="gallery" role="group" aria-label="{{ include.label | default: 'Image gallery' }}" tabindex="0">
+  {%- for image in images %}
+  <img class="gallery__item" src="{{ image | strip }}" alt="{{ include.label | default: 'Image' }}, {{ forloop.index }} of {{ forloop.length }}" loading="lazy" decoding="async">
+  {%- endfor %}
+</div>

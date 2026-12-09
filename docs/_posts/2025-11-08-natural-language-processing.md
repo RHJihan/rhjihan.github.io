@@ -1,8 +1,6 @@
 ---
 title: A Complete Guide to Natural Language Processing
 tags: [NLP, Artificial Intelligence]
-style: border
-color: primary
 comments: true
 description: Discover how Natural Language Processing (NLP) enables computers to understand and communicate with humans.
 ---

@@ -1,31 +1,35 @@
 ---
-layout: page
+layout: default
 ---
-
-<h1><b>{{ page.name }}</b></h1>
-
-<p class="post-metadata text-muted">
-  {% if page.link %}
-    {% if page.link contains "github.com" %}
-      <a class="text-decoration-none no-underline" href="{{ page.link }}">
-        <span class="tag badge rounded-pill text-primary border border-primary px-2 py-1" style="font-size: 0.80rem;">
-          <i class="fab fa-github me-2"></i>&nbsp;&nbsp;View on GitHub
-        </span>
+{%- assign project_link = page.link | default: page.external_url %}
+<article class="page prose">
+  <header class="page__header">
+    <h1>{{ page.name }}</h1>
+    {%- if project_link %}
+    <p>
+      <a class="badge badge--outline" href="{{ project_link }}">
+        {%- if project_link contains 'github.com' %}
+        {% include icon.html name="github" %} View on GitHub
+        {%- else %}
+        {% include icon.html name="link" %} {{ project_link | remove: 'https://' | remove: 'http://' }}
+        {%- endif %}
       </a>
-    {% else %}
-      <a class="text-decoration-none no-underline" href="{{ page.link }}">
-        <span class="tag badge rounded-pill text-primary border border-primary px-2 py-1" style="font-size: 0.80rem;">
-          <i class="fas fa-link me-2"></i>&nbsp;&nbsp;{{ page.link }}
-        </span>
-      </a>
-    {% endif %}
-  {% endif %}
-</p>
+    </p>
+    {%- endif %}
+  </header>
 
-{{ content }}
-
-{% if page.comments %}
-<div class="pt-5">
-  {% include blog/disqus.html %}
-</div>
-{% endif %}
+  {%- assign body = content | strip %}
+  {%- if body == '' %}
+  {%- comment %} Projects that only link elsewhere have no body; show their summary instead of a blank page. {% endcomment %}
+  <p>{{ page.description }}</p>
+  {%- if page.tools.size > 0 %}
+  <ul class="tag-list" aria-label="Built with">
+    {%- for tool in page.tools %}
+    <li class="badge badge--outline">{{ tool }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- else %}
+  {% include lazy-images.html html=content %}
+  {%- endif %}
+</article>

@@ -1,0 +1,27 @@
+.site-footer {
+  padding-block: var(--space-3);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+// 404 page. The illustration's own colours and animations are embedded in
+// _includes/components/not-found-art.svg so they only load on that page.
+.not-found {
+  max-width: 50rem;
+  margin-inline: auto;
+  text-align: center;
+
+  &__art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

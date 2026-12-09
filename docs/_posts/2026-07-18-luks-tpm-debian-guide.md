@@ -1,8 +1,6 @@
 ---
 title: Setting Up LUKS with TPM2 Auto-Unlock on Debian
 tags: [Linux, Debian, LUKS, TPM]
-style: border
-color: primary
 comments: true
 description: A step by step guide to setting up LUKS full disk encryption with automatic TPM2 unlocking on Debian, from checking hardware support through the final reboot. Covers the exact configuration for dracut, GRUB, and crypttab, with a full troubleshooting reference for when things go wrong.
 ---

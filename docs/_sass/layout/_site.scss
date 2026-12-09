@@ -1,0 +1,45 @@
+// Sticky footer: the main area grows so the footer sits at the bottom of
+// short pages.
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  padding-block: var(--space-4) var(--space-6);
+}
+
+// Centred text column used by content pages, posts and projects.
+.page {
+  max-width: var(--measure);
+  margin-inline: auto;
+
+  &--wide {
+    max-width: var(--measure-wide);
+  }
+
+  &__header {
+    margin-bottom: var(--space-4);
+  }
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+
+  &--posts {
+    @media (min-width: $bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &--projects {
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 18rem)"}, 1fr));
+  }
+}

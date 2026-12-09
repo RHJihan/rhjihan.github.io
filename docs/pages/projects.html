@@ -2,13 +2,17 @@
 layout: default
 title: Projects
 permalink: /projects/
-weight: 3
-remote_projects: 
-  - git-for-wizards
-  - arduino-visitor-counter
+description: Open-source projects by Md. Rifat Hasan Jihan, including Spring Boot backends, Linux desktop tools and browser extensions.
 ---
 
-{% include projects/index.html %}
+<h1 class="visually-hidden">Projects</h1>
+
+<ul class="card-grid card-grid--projects">
+  {%- for project in site.projects %}
+  {% include projects/project-card.html project=project %}
+  {%- endfor %}
+</ul>
+
 <p class="text-center">
-{% include elements/button.html link="https://github.com/RHJihan?tab=repositories" text="<i class='fab fa-github me-2'></i>&nbsp;&nbsp;Explore More" %}
+  {% include components/button.html link="https://github.com/RHJihan?tab=repositories" text="Explore More" icon="github" %}
 </p>

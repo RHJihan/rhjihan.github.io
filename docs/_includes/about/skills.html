@@ -1,46 +1,28 @@
-<div class="col-lg">
-
-  <h2 class="mb-4">{{ include.title }}</h2>
-
-  <div class="row row-cols-1 row-cols-md-2 g-4">
-    {% for category in include.source %}
-      <div class="col">
-        <div class="card shadow-sm h-100 border-0 rounded-3">
-          <div class="card-body">
-            <h5 class="card-title mb-3">{{ category.name }}</h5>
-
-            {% if category.name == "Programming Languages" %}
-              {% if category.proficient %}
-                <p class="mb-2"><strong>Proficient:</strong></p>
-                <div>
-                  {% for skill in category.proficient %}
-                    <span class="badge badge-themed me-1 mb-1">{{ skill }}</span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-
-              {% if category.worked_with %}
-                <p class="mt-3 mb-2"><strong>Worked with:</strong></p>
-                <div>
-                  {% for skill in category.worked_with %}
-                    <span class="badge badge-themed me-1 mb-1">{{ skill }}</span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            
-            {% else %}
-              {% if category.skills %}
-                <div>
-                  {% for skill in category.skills %}
-                    <span class="badge badge-themed me-1 mb-1">{{ skill }}</span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    {% endfor %}
-  </div>
-
+{%- comment %}
+  Usage: {% include about/skills.html source=site.data.skills %}
+  Each category has a name and either `skills` or named groups (`proficient`, `worked_with`).
+{% endcomment -%}
+<div class="skill-grid">
+  {%- for category in include.source %}
+  <section class="skill-card">
+    <h3 class="skill-card__title">{{ category.name }}</h3>
+    {%- if category.proficient %}
+    <p class="skill-card__group">Proficient:</p>
+    <ul class="tag-list">
+      {%- for skill in category.proficient %}<li class="badge">{{ skill }}</li>{% endfor -%}
+    </ul>
+    {%- endif %}
+    {%- if category.worked_with %}
+    <p class="skill-card__group">Worked with:</p>
+    <ul class="tag-list">
+      {%- for skill in category.worked_with %}<li class="badge">{{ skill }}</li>{% endfor -%}
+    </ul>
+    {%- endif %}
+    {%- if category.skills %}
+    <ul class="tag-list">
+      {%- for skill in category.skills %}<li class="badge">{{ skill }}</li>{% endfor -%}
+    </ul>
+    {%- endif %}
+  </section>
+  {%- endfor %}
 </div>

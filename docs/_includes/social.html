@@ -1,20 +1,20 @@
-<div class="container-fluid justify-content-center">
-
-  {%- assign unfocused_color = "6c757d" -%}
-
-  {% for account in site.author %}
-
-    {%- assign service_name = account[0] -%}
-    {%- assign service_data = site.data.social-media[service_name] -%}
-    {%- if service_data -%}    
-    <a class="social mx-1"  href="{{ service_data.url }}{{ account[1] }}"
-       style="color: #{{ unfocused_color }}"
-       onMouseOver="this.style.color='{{ $primary}}'"
-       onMouseOut="this.style.color='#{{ unfocused_color }}'">
-      <i class="{{ service_data.icon }} fa-1x"></i>
+<ul class="social-links">
+  {%- for account in site.social %}
+  {%- assign key = account[0] %}
+  {%- assign service = site.data.social[key] %}
+  {%- if service %}
+  <li>
+    <a class="social-links__link" href="{{ service.url }}{{ account[1] }}"{% unless key == 'email' %} rel="me noopener"{% endunless %}>
+      {% include icon.html name=service.icon %}
+      <span class="visually-hidden">{{ service.label }}</span>
     </a>
-    {%- endif -%}
-  
-  {% endfor %}
-
-</div>
+  </li>
+  {%- endif %}
+  {%- endfor %}
+  <li>
+    <a class="social-links__link" href="{{ site.feed.path | default: '/feed.xml' | relative_url }}">
+      {% include icon.html name="rss" %}
+      <span class="visually-hidden">RSS feed</span>
+    </a>
+  </li>
+</ul>

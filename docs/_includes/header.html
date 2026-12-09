@@ -1,0 +1,20 @@
+<header class="site-header container">
+  <a class="site-header__brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <ul class="site-nav__list">
+      {%- for item in site.data.navigation %}
+      <li>
+        <a class="site-nav__link{% if page.url contains item.url %} is-active{% endif %}" href="{{ item.url | relative_url }}"
+          {%- if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- comment %} Revealed by site.js; without JavaScript the theme follows the system setting. {% endcomment %}
+    <button class="theme-toggle" type="button" data-theme-toggle hidden>
+      <span class="theme-toggle__icon theme-toggle__icon--to-dark">{% include icon.html name="moon" %}</span>
+      <span class="theme-toggle__icon theme-toggle__icon--to-light">{% include icon.html name="sun" %}</span>
+      <span class="visually-hidden" data-theme-toggle-label>Switch theme</span>
+    </button>
+  </nav>
+</header>

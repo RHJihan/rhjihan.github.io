@@ -1,3 +1,31 @@
 ---
+# Front matter makes Jekyll compile this file. Partials live in /_sass.
 ---
-@import "portfolYOU";
+@charset "utf-8";
+
+// 1. Foundations
+@import "base/tokens";
+@import "base/fonts";
+@import "base/reset";
+@import "base/typography";
+@import "base/utilities";
+
+// 2. Page structure
+@import "layout/site";
+@import "layout/header";
+@import "layout/footer";
+
+// 3. Components (one block per file, BEM naming)
+@import "components/button";
+@import "components/badge";
+@import "components/card";
+@import "components/hero";
+@import "components/search";
+@import "components/timeline";
+@import "components/skills";
+@import "components/contact";
+@import "components/gallery";
+@import "components/prose";
+@import "components/syntax";
+@import "components/post";
+@import "components/not-found";
