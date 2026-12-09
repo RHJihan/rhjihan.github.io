@@ -12,7 +12,9 @@
   // copy of it (::after). Both are pseudo-elements, so they add no markup and
   // cannot delay the portrait, which is the page's largest paint.
   &__frame {
-    --ring: conic-gradient(from 210deg, #007bff, #6f42c1, #e83e8c, #fd7e14, #20c997, #007bff);
+    // Cool, brand-adjacent hues only. Warm colours (pink, orange) pull the eye
+    // more than anything else on the page and would compete with the button.
+    --ring: conic-gradient(from 210deg, #007bff, #6f42c1, #17a2b8, #20c997, #007bff);
 
     position: relative;
     isolation: isolate; // keeps the negative z-index layers inside the frame
@@ -20,7 +22,7 @@
     max-width: 21rem;
     aspect-ratio: 1;
     margin-bottom: var(--space-4);
-    padding: 0.3rem; // ring thickness
+    padding: 0.25rem; // ring thickness
     border-radius: 50%;
 
     &::before,
@@ -36,7 +38,7 @@
     &::after {
       z-index: -2;
       filter: blur(1.25rem);
-      opacity: 0.35; // resting glow
+      opacity: 0.12; // resting glow: barely there, so the call to action leads
     }
   }
 
@@ -55,7 +57,7 @@
 }
 
 // Entrance, played once: the frame zooms in, the ring sweeps round, and the
-// glow flares then settles to its resting level. Only transform and opacity
+// glow flares then fades almost completely, handing attention to the button. Only transform and opacity
 // are animated, so it runs on the compositor. Visitors who prefer reduced
 // motion get the finished state immediately.
 @media (prefers-reduced-motion: no-preference) {
@@ -92,7 +94,7 @@
 
   @keyframes hero-glow {
     0%   { opacity: 0; }
-    45%  { opacity: 0.9; }
-    100% { opacity: 0.35; }
+    45%  { opacity: 0.8; }
+    100% { opacity: 0.12; }
   }
 }

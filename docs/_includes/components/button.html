@@ -1,12 +1,13 @@
 {%- comment %}
   Usage: {% include components/button.html link="/about/" text="About me" icon="fa-brands fa-github" %}
   Optional:
+    variant  "primary" for the one main action on a page (filled); default is outlined
     icon     Font Awesome classes
     preview  URL of an embeddable version of the link. With assets/js/preview.js loaded
              (front matter `scripts: [preview]`), the button opens it in an overlay on
              the same page; without JavaScript it stays a normal link.
 {% endcomment -%}
-<a class="button" href="{{ include.link }}"{% if include.preview %} data-preview="{{ include.preview }}" data-preview-title="{{ include.text | strip_html }}"{% endif %}>
+<a class="button{% if include.variant %} button--{{ include.variant }}{% endif %}" href="{{ include.link }}"{% if include.preview %} data-preview="{{ include.preview }}" data-preview-title="{{ include.text | strip_html }}"{% endif %}>
   {%- if include.icon %}{% include icon.html name=include.icon %} {% endif -%}
   {{ include.text }}
 </a>

@@ -18,4 +18,17 @@
     color: var(--color-on-primary);
     text-decoration: none;
   }
+
+  // Filled: reserve for the single most important action in a view, so it
+  // is the strongest interactive element on screen.
+  &--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--weight-medium);
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-primary);
+    }
+  }
 }
