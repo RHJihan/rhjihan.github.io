@@ -9,9 +9,9 @@ layout: default
     <p>
       <a class="badge badge--outline" href="{{ project_link }}">
         {%- if project_link contains 'github.com' %}
-        {% include icon.html name="github" %} View on GitHub
+        {% include icon.html name="fa-brands fa-github" %} View on GitHub
         {%- else %}
-        {% include icon.html name="link" %} {{ project_link | remove: 'https://' | remove: 'http://' }}
+        {% include icon.html name="fa-solid fa-link" %} {{ project_link | remove: 'https://' | remove: 'http://' }}
         {%- endif %}
       </a>
     </p>

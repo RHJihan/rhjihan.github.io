@@ -12,11 +12,11 @@ scripts: [post-search]
   {%- comment %} The search box filters the cards below in place; site JS reveals it. {% endcomment %}
   <form class="search__form" role="search" data-post-search hidden>
     <label class="visually-hidden" for="post-search">Search posts</label>
-    <span class="search__icon">{% include icon.html name="magnifying-glass" %}</span>
+    <span class="search__icon">{% include icon.html name="fa-solid fa-magnifying-glass" %}</span>
     <input class="search__input" id="post-search" type="search" placeholder="Search posts…" autocomplete="off">
   </form>
   <a class="button search__tags" href="{{ '/blog/tags' | relative_url }}">
-    {% include icon.html name="tags" %}
+    {% include icon.html name="fa-solid fa-tags" %}
     <span>Tags</span>
   </a>
 </div>

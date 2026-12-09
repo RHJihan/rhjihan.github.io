@@ -1,4 +1,4 @@
-{%- comment %} Usage: {% include components/button.html link="/about/" text="About me" icon="github" %} (icon optional) {% endcomment -%}
+{%- comment %} Usage: {% include components/button.html link="/about/" text="About me" icon="fa-brands fa-github" %} (icon optional) {% endcomment -%}
 <a class="button" href="{{ include.link }}">
   {%- if include.icon %}{% include icon.html name=include.icon %} {% endif -%}
   {{ include.text }}

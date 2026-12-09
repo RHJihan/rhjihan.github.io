@@ -1,2 +1,6 @@
-{%- comment -%} Inline SVG icon. Usage: {% include icon.html name="github" %} (decorative; hidden from assistive tech) {%- endcomment -%}
-{%- include icons/{{ include.name }}.svg -%}
+{%- comment -%}
+  Font Awesome icon (decorative; hidden from assistive tech).
+  Usage: {% include icon.html name="fa-brands fa-github" %}
+  Find class names at https://fontawesome.com/search?o=r&m=free
+{%- endcomment -%}
+<i class="{{ include.name }}" aria-hidden="true"></i>

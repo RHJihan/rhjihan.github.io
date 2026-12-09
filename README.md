@@ -4,8 +4,8 @@ Personal website of Md. Rifat Hasan Jihan: portfolio, blog and project pages.
 Live at <https://rhjihan.github.io> (mirror: <https://rhjihan.pages.dev>).
 
 Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. No JavaScript
-framework, no CSS framework, no CDN dependencies: fonts, icons and styles are all
-served from this repository.
+framework, no CSS framework, no CDN dependencies: fonts, icons (Font Awesome) and
+styles are all served from this repository.
 
 ## Quick start
 
@@ -49,7 +49,7 @@ docs/                     Jekyll source (the site root GitHub Pages builds)
 ├── _posts/               Blog posts (Markdown)
 ├── _projects/            Project pages (Markdown, `projects` collection)
 ├── _sass/                Stylesheet partials: base/, layout/, components/
-├── assets/               style.scss entry point, JavaScript, self-hosted fonts
+├── assets/               style.scss entry point, JavaScript, fonts, vendored Font Awesome
 ├── contents/             Images: portraits, social thumbnail, favicons
 └── pages/                Top-level pages (home, about, blog, tags, projects, contact, 404)
 ```
@@ -88,7 +88,7 @@ link: https://github.com/…             # shown on the project page
 Reusable pieces for Markdown content:
 
 ```liquid
-{% include icon.html name="github" %}
+{% include icon.html name="fa-brands fa-github" %}
 {% include components/button.html link="/about/" text="About me" %}
 {% include components/gallery.html images=captured_urls label="Screenshots" %}
 ```
@@ -104,8 +104,9 @@ Reusable pieces for Markdown content:
   first paint. Without JavaScript the site follows the system colour scheme.
 - **JavaScript** is optional everywhere. `assets/js/site.js` loads on every page; a page
   opts into extra scripts with `scripts: [name]` in its front matter.
-- **Icons** are inline SVGs in `_includes/icons/`. To add one, drop in an SVG that has
-  `class="icon"`, `fill="currentColor"` and `aria-hidden="true"`.
+- **Icons** come from the self-hosted Font Awesome Free 6.7.2 icon font in
+  `assets/vendor/fontawesome/`. Use the include above, or write
+  `<i class="fa-solid fa-moon" aria-hidden="true"></i>` directly.
 - **SEO.** `_includes/seo.html` generates titles, descriptions, canonical URLs, Open
   Graph/Twitter tags and JSON-LD. Give every page a `description`. Set `noindex: true` to
   keep a page out of search engines and `sitemap: false` to keep it out of the sitemap.
@@ -116,7 +117,7 @@ Reusable pieces for Markdown content:
 
 - Originally based on the [portfolYOU](https://github.com/yousinix/portfolYOU) Jekyll theme
   by Youssef Raafat (MIT), since rewritten.
-- Icons: [Font Awesome Free](https://fontawesome.com/) 6.7.2 (CC BY 4.0).
+- Icons: [Font Awesome Free](https://fontawesome.com/) 6.7.2 (icons CC BY 4.0, fonts SIL OFL 1.1, CSS MIT).
 - Fonts: [Poppins](https://fonts.google.com/specimen/Poppins) and
   [Noto Sans Bengali](https://fonts.google.com/noto/specimen/Noto+Sans+Bengali) (SIL OFL 1.1).
 - 404 illustration adapted from a [CodePen by gxash](https://codepen.io/gxash/pen/rrJYwm).

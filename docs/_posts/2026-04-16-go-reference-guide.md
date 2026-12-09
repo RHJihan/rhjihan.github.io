@@ -5,7 +5,7 @@ comments: true
 description: A structured reference for learning Go fundamentals, with clear explanations and practical examples.
 ---
 
-Source: [{% include icon.html name="github" %} RHJihan/go-learning](https://github.com/RHJihan/go-learning)
+Source: [{% include icon.html name="fa-brands fa-github" %} RHJihan/go-learning](https://github.com/RHJihan/go-learning)
 
 A structured reference for learning Go fundamentals, with clear explanations and practical examples.
 

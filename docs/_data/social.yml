@@ -1,15 +1,15 @@
 # Services that can be listed under `social:` in _config.yml.
 # url   : prefix the account name is appended to
-# icon  : file name (without .svg) in _includes/icons/
+# icon  : Font Awesome classes (https://fontawesome.com/search?o=r&m=free)
 # label : accessible name of the link
-email:         { url: "mailto:",                         icon: envelope,       label: Email }
-github:        { url: "https://github.com/",             icon: github,         label: GitHub }
-linkedin:      { url: "https://www.linkedin.com/in/",    icon: linkedin-in,    label: LinkedIn }
-facebook:      { url: "https://www.facebook.com/",       icon: facebook,       label: Facebook }
-twitter:       { url: "https://x.com/",                  icon: x-twitter,      label: X (Twitter) }
-instagram:     { url: "https://www.instagram.com/",      icon: instagram,      label: Instagram }
-youtube:       { url: "https://www.youtube.com/",        icon: youtube,        label: YouTube }
-gitlab:        { url: "https://gitlab.com/",             icon: gitlab,         label: GitLab }
-stackoverflow: { url: "https://stackoverflow.com/u/",    icon: stack-overflow, label: Stack Overflow }
-kaggle:        { url: "https://www.kaggle.com/",         icon: kaggle,         label: Kaggle }
-medium:        { url: "https://medium.com/@",            icon: medium,         label: Medium }
+email:         { url: "mailto:",                         icon: "fa-solid fa-envelope", label: Email }
+github:        { url: "https://github.com/",             icon: "fa-brands fa-github", label: GitHub }
+linkedin:      { url: "https://www.linkedin.com/in/",    icon: "fa-brands fa-linkedin-in", label: LinkedIn }
+facebook:      { url: "https://www.facebook.com/",       icon: "fa-brands fa-facebook", label: Facebook }
+twitter:       { url: "https://x.com/",                  icon: "fa-brands fa-x-twitter", label: X (Twitter) }
+instagram:     { url: "https://www.instagram.com/",      icon: "fa-brands fa-instagram", label: Instagram }
+youtube:       { url: "https://www.youtube.com/",        icon: "fa-brands fa-youtube", label: YouTube }
+gitlab:        { url: "https://gitlab.com/",             icon: "fa-brands fa-gitlab", label: GitLab }
+stackoverflow: { url: "https://stackoverflow.com/u/",    icon: "fa-brands fa-stack-overflow", label: Stack Overflow }
+kaggle:        { url: "https://www.kaggle.com/",         icon: "fa-brands fa-kaggle", label: Kaggle }
+medium:        { url: "https://medium.com/@",            icon: "fa-brands fa-medium", label: Medium }
