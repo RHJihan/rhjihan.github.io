@@ -1,4 +1,4 @@
-// Home page: round portrait, tagline and call to action.
+// Home page: round portrait in a gradient ring, tagline and call to action.
 .hero {
   display: flex;
   flex-direction: column;
@@ -8,11 +8,42 @@
   padding-block: var(--space-3);
   text-align: center;
 
-  &__portrait {
+  // Ring = conic gradient behind the portrait (::before); glow = a blurred
+  // copy of it (::after). Both are pseudo-elements, so they add no markup and
+  // cannot delay the portrait, which is the page's largest paint.
+  &__frame {
+    --ring: conic-gradient(from 210deg, #007bff, #6f42c1, #e83e8c, #fd7e14, #20c997, #007bff);
+
+    position: relative;
+    isolation: isolate; // keeps the negative z-index layers inside the frame
     width: 100%;
     max-width: 21rem;
     aspect-ratio: 1;
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
+    padding: 0.3rem; // ring thickness
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 50%;
+      background: var(--ring);
+    }
+
+    &::after {
+      z-index: -2;
+      filter: blur(1.25rem);
+      opacity: 0.35; // resting glow
+    }
+  }
+
+  &__portrait {
+    width: 100%;
+    height: 100%;
+    border: 0.3rem solid var(--color-bg); // gap between photo and ring
     border-radius: 50%;
     object-fit: cover;
     background-color: var(--color-surface);
@@ -23,9 +54,23 @@
   }
 }
 
+// Entrance, played once: the frame zooms in, the ring sweeps round, and the
+// glow flares then settles to its resting level. Only transform and opacity
+// are animated, so it runs on the compositor. Visitors who prefer reduced
+// motion get the finished state immediately.
 @media (prefers-reduced-motion: no-preference) {
-  .hero__portrait {
+  .hero__frame {
     animation: hero-zoom 0.6s ease both;
+
+    &::before {
+      animation: hero-ring-sweep 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    &::after {
+      animation:
+        hero-ring-sweep 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        hero-glow 2.4s ease-out both;
+    }
   }
 
   .hero__tagline,
@@ -39,5 +84,15 @@
 
   @keyframes hero-rise {
     from { opacity: 0; transform: translateY(1rem); }
+  }
+
+  @keyframes hero-ring-sweep {
+    from { transform: rotate(-360deg); }
+  }
+
+  @keyframes hero-glow {
+    0%   { opacity: 0; }
+    45%  { opacity: 0.9; }
+    100% { opacity: 0.35; }
   }
 }

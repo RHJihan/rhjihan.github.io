@@ -11,16 +11,19 @@ description: >-
   {%- comment %}
     Light and dark portraits; CSS shows the one matching the theme. The light one is the
     likely LCP element, so it loads eagerly with high priority; the dark one is fetched
-    only when it becomes visible.
+    only when it becomes visible. The gradient ring around them is pure CSS
+    (.hero__frame in _sass/components/_hero.scss).
   {% endcomment %}
-  <img class="hero__portrait only-light" src="{{ '/contents/profile-480.webp' | relative_url }}"
-    srcset="{{ '/contents/profile-480.webp' | relative_url }} 480w, {{ '/contents/profile-800.webp' | relative_url }} 800w"
-    sizes="(min-width: 26rem) 21rem, 80vw" width="480" height="480"
-    alt="Portrait of {{ site.author.name }}" fetchpriority="high">
-  <img class="hero__portrait only-dark" src="{{ '/contents/profile-dark-480.webp' | relative_url }}"
-    srcset="{{ '/contents/profile-dark-480.webp' | relative_url }} 480w, {{ '/contents/profile-dark-800.webp' | relative_url }} 800w"
-    sizes="(min-width: 26rem) 21rem, 80vw" width="480" height="480"
-    alt="Portrait of {{ site.author.name }}" loading="lazy">
+  <div class="hero__frame">
+    <img class="hero__portrait only-light" src="{{ '/contents/profile-480.webp' | relative_url }}"
+      srcset="{{ '/contents/profile-480.webp' | relative_url }} 480w, {{ '/contents/profile-800.webp' | relative_url }} 800w"
+      sizes="(min-width: 26rem) 21rem, 80vw" width="480" height="480"
+      alt="Portrait of {{ site.author.name }}" fetchpriority="high">
+    <img class="hero__portrait only-dark" src="{{ '/contents/profile-dark-480.webp' | relative_url }}"
+      srcset="{{ '/contents/profile-dark-480.webp' | relative_url }} 480w, {{ '/contents/profile-dark-800.webp' | relative_url }} 800w"
+      sizes="(min-width: 26rem) 21rem, 80vw" width="480" height="480"
+      alt="Portrait of {{ site.author.name }}" loading="lazy">
+  </div>
 
   <p class="hero__tagline">{{ site.description }}</p>
   <p class="hero__actions">{% include components/button.html link="/about/" text="About me" %}</p>
