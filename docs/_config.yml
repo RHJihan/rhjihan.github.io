@@ -22,7 +22,6 @@ author:
   name              : Md. Rifat Hasan Jihan
   email             : rhjihan@outlook.com
   image             : "/contents/profile.jpg"
-  image_dark        : "/contents/profile-dark.jpg"
 
 # Accounts shown in the footer, in this order. Supported keys: _data/social.yml
 social:

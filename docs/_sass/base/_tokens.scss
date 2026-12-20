@@ -59,6 +59,9 @@ $bp-lg: 62em;  // 992px
   --color-on-primary: #ffffff;
   --color-shadow: rgba(0, 0, 0, 0.16);
   --color-table-stripe: rgba(0, 0, 0, 0.04);
+  --color-portrait-bg: #f2f2f2;        // backdrop behind the transparent hero portrait
+  --color-portrait-skeleton: #dcdfe3;  // placeholder silhouette while it loads
+  --color-portrait-shine: rgba(255, 255, 255, 0.75); // highlight sweeping over it
 
   // Syntax highlighting
   --syntax-bg: #f8f9fa;
@@ -71,7 +74,7 @@ $bp-lg: 62em;  // 992px
   --syntax-tag: #00707a;
   --syntax-error: #aa0000;
 
-  // Elements that exist once per theme (portraits, toggle icons)
+  // Elements that exist once per theme (theme toggle icons)
   --display-only-light: block;
   --display-only-dark: none;
 }
@@ -88,6 +91,9 @@ $bp-lg: 62em;  // 992px
   --color-on-primary: #17191a;
   --color-shadow: rgba(0, 0, 0, 0.5);
   --color-table-stripe: rgba(255, 255, 255, 0.05);
+  --color-portrait-bg: #50535a;
+  --color-portrait-skeleton: #6a6e76;
+  --color-portrait-shine: rgba(255, 255, 255, 0.14);
 
   --syntax-bg: #202020;
   --syntax-text: #d0d0d0;

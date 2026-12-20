@@ -50,7 +50,7 @@ docs/                     Jekyll source (the site root GitHub Pages builds)
 ├── _projects/            Project pages (Markdown, `projects` collection)
 ├── _sass/                Stylesheet partials: base/, layout/, components/
 ├── assets/               style.scss entry point, JavaScript, fonts, vendored Font Awesome
-├── contents/             Images: portraits, social thumbnail, favicons
+├── contents/             Images: portrait, social thumbnail, favicons
 └── pages/                Top-level pages (home, about, blog, tags, projects, contact, 404)
 ```
 
