@@ -102,6 +102,11 @@ Reusable pieces for Markdown content:
   properties (as the tokens file does), not directly in Sass declarations.
 - **Theme.** `_includes/theme-init.js` is inlined in `<head>` and sets `data-theme` before
   first paint. Without JavaScript the site follows the system colour scheme.
+- **Image skeletons.** `_includes/image-loading.js` (also inlined in `<head>`) marks each
+  `<img>` as `is-loaded` or `is-failed`; `_sass/components/_skeleton.scss` shows a shimmer
+  placeholder until then. Every image in the page content gets it automatically. For a
+  bespoke placeholder, add `data-skeleton="custom"` and reuse the `skeleton-surface` mixin,
+  as the hero portrait does.
 - **JavaScript** is optional everywhere. `assets/js/site.js` loads on every page; a page
   opts into extra scripts with `scripts: [name]` in its front matter.
 - **Icons** come from the self-hosted Font Awesome Free 6.7.2 icon font in

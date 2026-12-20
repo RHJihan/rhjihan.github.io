@@ -16,6 +16,7 @@
 @import "layout/footer";
 
 // 3. Components (one block per file, BEM naming)
+@import "components/skeleton"; // first: other components use its mixin
 @import "components/button";
 @import "components/badge";
 @import "components/card";

@@ -1,0 +1,51 @@
+// Skeleton loading state for images, site-wide.
+//
+// The inline script _includes/image-loading.js adds .track-images to <html>
+// and .is-loaded / .is-failed to each <img>. Everything here is scoped to
+// .track-images, so without JavaScript images simply show as they arrive.
+//
+// To give an image its own placeholder (see the hero portrait), mark it with
+// data-skeleton="custom" and build on the skeleton-surface mixin.
+
+// An image that is still on its way: neither loaded nor failed.
+$skeleton-pending: ":not(.is-loaded):not(.is-failed)";
+
+// Placeholder surface with a highlight sweeping across it. Colours come from
+// --skeleton-base / --skeleton-shine, which a component may override locally.
+// Reduced-motion visitors get it without the sweep (global rule in _reset.scss).
+@mixin skeleton-surface {
+  background-color: var(--skeleton-base, var(--color-skeleton));
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--skeleton-shine, var(--color-skeleton-shine)) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-position: -50% 0;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+
+.track-images {
+  // Default: the image element itself is the skeleton; the picture paints
+  // over it when it arrives. Transparent text keeps the alt text from showing
+  // through meanwhile (screen readers still get it).
+  .site-main img:not([data-skeleton])#{$skeleton-pending} {
+    @include skeleton-surface;
+    color: transparent;
+  }
+
+  // Content images carry no width/height, so they would be 0px tall until
+  // loaded. Reserve a typical box so the skeleton is visible.
+  .prose p > img:only-child:not([width])#{$skeleton-pending},
+  .gallery__item#{$skeleton-pending} {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
